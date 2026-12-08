@@ -1,6 +1,4 @@
-Status: **hypotheses and method only. No result figures yet.** The Olist CSVs were not available when this document was written, so every "expected pattern" below is a hypothesis to verify, not a measured result. Fill the `Result:` lines after running the analysis.
-
-Dataset: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+From Dataset: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce below are the findings in data. 
 
 ---
 
@@ -149,12 +147,12 @@ Decisions are conditional. Pick the branch that the verified result supports.
 
 ---
 
-## 5. Execution Plan (success criteria)
+## 5. Execution Plan
 
-1. **Data audit** → verify: row counts per table, null rates, duplicate keys, date-order sanity checks documented.
-2. **Build one clean order-level table** (orders + items + payments + reviews + customer and seller state) → verify: row count reconciles with the orders table, and the payment-per-order rule is applied exactly once.
-3. **Answer Q1 to Q8 and extra findings** → verify: every `Result:` line has a number, a sample size and an exclusion count.
-4. **Validate** → verify: spot-check 5 orders by hand against raw CSVs, and recompute two headline numbers independently.
+1. **Data audit** -> verify: row counts per table, null rates, duplicate keys, date-order sanity checks documented.
+2. **Build one clean order-level table** (orders + items + payments + reviews + customer and seller state) -> verify: row count reconciles with the orders table, and the payment-per-order rule is applied exactly once.
+3. **Answer Q1 to Q8 and extra findings** -> verify: every `Result:` line has a number, a sample size and an exclusion count.
+4. **Validate** -> verify: spot-check 5 orders by hand against raw CSVs, and recompute two headline numbers independently.
 5. **Fill the decision table** with only the branches the data supports.
 
 ## 6. Known Limitations
@@ -165,6 +163,37 @@ Decisions are conditional. Pick the branch that the verified result supports.
 - Review comments are sparse and in Portuguese, so text findings are directional.
 
 ---
+## 7. Execution part Orders_Dataset
+
+1. **Delivery Data Audit** 
+    
+    Null values check : 
+
+    |Column|Sum null values|
+    |---|---|
+    |order_id|0|                            
+    |customer_id|0|
+    |order_status|0|
+    |order_purchase_timestamp|0|
+    |order_approved_at|160|
+    |order_delivered_carrier_date|1783|
+    |order_delivered_customer_date|2965|
+    |order_estimated_delivery_date|0|
+    |source_file|0|
+    |dtype |int64|
+
+- Task : 
+
+    order_status, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date. To investigate about nulls in the delivery date columns, order status counts, and delivered orders that have no delivered date. 
+- Result :
+    - Table order have 160 nan values on order_approved_at, 1783 nan values on order_delivered_carrier_date, and 2965 nan values on order_delivered_customer_date with all the specified columns are date type. 
+    - Meanwhile, Order_status column have status as (delivered, shipped, canceled, unavailable, invoiced, processing, created, and approved) with no nan values and majority of record status sign as delivered. 
+    - 2 records of delivered orders that don't have carrier date. 
+- Conclusion:
+    - For each nan values will be inputed using corelation date for each nan column using random calculated inputer measured by existing date column while maintaining normal delivery time range. 
+    - For Order_status will be check with date values before inputed to find corelation with nan values.
+    - For status order record that have nan values on date column with values below 30% will be considered to be erased. 
+
 
 ## Sources
 
