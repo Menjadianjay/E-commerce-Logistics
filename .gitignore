@@ -4,3 +4,4 @@ ecommerce/*
 logs/*
 __pycache__/*
 dags/__pycache__/*
+*.json
