@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: ecommmerce_dataset
+    tables:
+      - name: customers
+      - name: geolocation
+      - name: order_items
+      - name: order_payment
+      - name: order_reviews
+      - name: orders
+      - name: product_category_ENG
+      - name: products
+      - name: sellers

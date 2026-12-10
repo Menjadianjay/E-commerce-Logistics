@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer record 
+    columns:
+      - name: customer_id
+        description: Primary key.
+        tests: [unique, not_null]
+      - name: customer_unique_id
+        tests: [not_null]
+
+  - name: stg_geolocation
+    description: Zip-prefix coordinates
+    columns:
+      - name: zip_code_prefix
+        tests: [not_null]
+
+  - name: stg_orders
+    description: One row per order 
+    columns:
+      - name: order_id
+        description: Primary key.
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+
+  - name: stg_order_items
+    description: One row per item within an order.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_id, order_item_id]
+    columns:
+      - name: order_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]
+
+  - name: stg_order_payments
+    description: One row per payment installment sequence within an order.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_id, payment_sequential]
+    columns:
+      - name: order_id
+        tests: [not_null]
+
+  - name: stg_order_reviews
+    description: Customer reviews
+    columns:
+      - name: review_id
+        tests: [not_null]
+      - name: order_id
+        tests: [not_null]
+
+  - name: stg_sellers
+    description: One row per seller.
+    columns:
+      - name: seller_id
+        description: Primary key.
+        tests: [unique, not_null]
+
+  - name: stg_products
+    description: One row per product, with the English category name joined in.
+    columns:
+      - name: product_id
+        description: Primary key.
+        tests: [unique, not_null]
+      - name: category_name
+        description: English category
