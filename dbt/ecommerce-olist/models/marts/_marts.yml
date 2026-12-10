@@ -97,3 +97,23 @@ models:
     columns:
       - name: date_day
         tests: [unique, not_null]
+  
+  - name: fact_delivery_performance
+    description: >
+      One row per order. Delivered orders carry promised, actual and late metrics
+      plus seller dispatch and carrier transit days. Canceled, undelivered and
+      delivered-without-date orders are kept and labeled in delivery_status, with
+      null metrics. 
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: delivery_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: [delivered, delivered_missing_date, canceled, undelivered]
+      - name: late_days
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
