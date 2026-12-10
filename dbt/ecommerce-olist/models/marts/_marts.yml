@@ -10,41 +10,41 @@ models:
       item-level seller and product analysis.
     columns:
       - name: order_id
-        data_tests: [unique, not_null]
+        tests: [unique, not_null]
       - name: customer_id
-        data_tests:
+        tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_customer')
                 field: customer_id
       - name: purchase_date
-        data_tests:
+        tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: date_day
       - name: delivered_date
-        data_tests:
+        tests:
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: date_day
       - name: estimated_delivery_date
-        data_tests:
+        tests:
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: date_day
       - name: primary_seller_id
-        data_tests:
+        tests:
           - relationships:
               arguments:
                 to: ref('dim_sellers')
                 field: seller_id
       - name: primary_product_id
-        data_tests:
+        tests:
           - relationships:
               arguments:
                 to: ref('dim_products')
@@ -52,44 +52,48 @@ models:
 
   - name: fact_order_items
     description: One row per order item. 
-    data_tests:
+    tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [order_id, order_item_id]
     columns:
       - name: seller_id
-        data_tests:
+        tests:
           - relationships:
               arguments:
                 to: ref('dim_sellers')
                 field: seller_id
       - name: product_id
-        data_tests:
+        tests:
           - relationships:
               arguments:
                 to: ref('dim_products')
                 field: product_id
+      - name: order_id
+        tests: [not_null]
+      - name: order_item_id
+        tests: [not_null]
 
   - name: dim_customer
     description: One row per customer_id (assigned per order). 
     columns:
       - name: customer_id
-        data_tests: [unique, not_null]
+        tests: [unique, not_null]
 
   - name: dim_sellers
     description: One row per seller.
     columns:
       - name: seller_id
-        data_tests: [unique, not_null]
+        tests: [unique, not_null]
 
   - name: dim_products
     description: One row per product, with English category name.
     columns:
       - name: product_id
-        data_tests: [unique, not_null]
+        tests: [unique, not_null]
 
   - name: dim_date
     description: One row per calendar day, 2016 to 2019.
     columns:
       - name: date_day
-        data_tests: [unique, not_null]
+        tests: [unique, not_null]
