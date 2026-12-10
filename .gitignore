@@ -5,4 +5,11 @@ logs/*
 __pycache__/*
 dags/__pycache__/*
 *.json
-dbt/*
+
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
+profiles.yml
+*.pyc
