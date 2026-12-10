@@ -10,6 +10,7 @@ sources:
       - name: order_payment
       - name: order_reviews
       - name: orders
+        identifier: "{{ var('orders_table', 'orders') }}"
       - name: product_category_ENG
       - name: products
       - name: sellers
