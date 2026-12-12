@@ -85,17 +85,15 @@ docs/           Project documentation
 3. Copy `.env.example` to `.env` and fill in your values.
 
    ```
-   POSTGRES_HOST=localhost
-   POSTGRES_PORT=5432
-   POSTGRES_DB=ecommerce_logistics
-   POSTGRES_USER=postgres
-   POSTGRES_PASSWORD=
-
-   GOOGLE_CLOUD_PROJECT=
-   BIGQUERY_DATASET=olist_warehouse
-   GOOGLE_APPLICATION_CREDENTIALS=
-
-   AIRFLOW_UID=
+   DB_HOST=localhost
+   DB_PORT=404
+   DB_NAME=db_ecommerce
+   DB_USER=menjadianjay
+   DB_PW=pass
+   GOOGLE_CLOUD_PROJECT=project
+   BIGQUERY_DATASET=olist_dataset
+   GOOGLE_APPLICATION_CREDENTIALS=credentials
+   AIRFLOW_UID=123
    ```
 
 4. Start the local services.
