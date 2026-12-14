@@ -143,3 +143,13 @@ models:
               arguments:
                 min_value: 0
                 max_value: 1
+
+  - name: int_order_reviews
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      
+  - name: review_delay_gap
+    columns:
+      - name: segment
+        tests: [not_null]
