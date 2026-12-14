@@ -51,4 +51,31 @@ Regions with fewer than 30 orders are flagged low_sample (set by the min_region_
 - Best states: PR (4.0%), SP (4.4%) and MG (4.5%), the three largest sellers' home region.
 - Biggest volume of late orders: SP (1,823), RJ (1,500) and MG (521). RJ is the one to watch. At 12.0% on 12,515 orders it has a high rate and a high volume, and the SP to RJ route alone accounts for 1,157 of its 1,500 late orders (14.0% of 8,274).
 - Worst routes: SP to AL (23.7% on 257 orders), SP to MA (18.9% on 497) and SP to PI (16.3% on 331). Most of the worst pairs ship from SP to a Northeast state, so the problem looks like long-distance delivery from São Paulo more than any one state.
-- Caution on small samples: PR to AL has the highest rate (30.6%), but only 36 orders and 11 late. RR (12.2%, 5 late of 41 orders), AC (80 orders), AP (67) and AM (145) pass the 30-order minimum but are still thin, so treat their rates as indicative.
+
+
+### Findings on Review Score Gap
+
+1. Join reviews to orders, keeping one review per order
+Built int_order_reviews with one review per order
+
+2. Compare average review score for on-time and late orders
+Built review_delay_gap from delivered orders with a known late status and a review. On-time orders average 4.29 (89,443 orders) and late orders 2.27 (6,381 orders), a gap of 2.02 points.
+
+3. Break the gap down by days late
+
+| Days late | Orders | Avg score | Gap vs on-time | Low score share (1-2) |
+|---|---:|---:|---:|---:|
+| On time | 89,443 | 4.29 | 0.00 | 9.3% |
+| 1 day | 820 | 3.73 | -0.56 | 19.6% |
+| 2-3 days | 1,032 | 2.94 | -1.35 | 42.1% |
+| 4-7 days | 1,748 | 2.10 | -2.19 | 67.7% |
+| 8-14 days | 1,446 | 1.67 | -2.62 | 80.2% |
+| 15+ days | 1,335 | 1.72 | -2.57 | 78.4% |
+
+### Conclusion from Review Score Gap Findings
+
+- Late delivery is associated with much lower scores: 62.4% of late orders get 1 or 2 stars, against 9.3% of on-time orders.
+- The damage starts early. Just 1 day late lowers the average by 0.56 points and roughly doubles the low score share.
+- The steepest drop is within the first week: the average falls from 3.73 at 1 day late to 2.10 at 4-7 days late.
+- Beyond 8 days the score levels off at about 1.7. The small rise at 15+ days is not meaningful enough to read as an improvement.
+- Most late orders are badly late: 4,529 of 6,381 (71%) arrived 4 or more days after the estimate.
