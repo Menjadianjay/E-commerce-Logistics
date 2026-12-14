@@ -28,3 +28,27 @@ Late deliveries are concentrated in a small group of sellers. 98 of 627 qualifyi
 - The top sellers rank high mainly because of volume (about 900 to 1,800 orders each). Their late rates are moderate, between 5.3% and 10.5%.
 - The seller at rank 6 needs follow-up. Its average dispatch time is 11.3 days, against 1 to 3 days for the other top 10 sellers, and it has the lowest review score of the group (3.50).
 - Ranking by late orders favors high-volume sellers. To find the worst sellers regardless of size, sort by late_rate. For example, the seller at rank 11 has a 19.0% late rate.
+
+
+### Findings on Region Delay.
+
+1. Average the geolocation table to one coordinate per zip prefix
+Built int_geolocation_zip, which averages latitude and longitude per zip prefix. The raw table has many rows per prefix, and the result is 19.0k rows, one per zip prefix. Tests confirm zip_code_prefix is unique and not null, so joining it to orders does not duplicate rows.
+
+2. Join customer and seller locations to each order
+Built int_order_locations with one row per delivered order and seller. Each row has the customer state and zip, the seller state and zip, their coordinates and the seller-to-customer state pair. The geolocation joins are left joins, so orders are kept even when a zip prefix has no coordinates.
+
+3. Build a region model with late rate by customer state and by state pair
+Built region_delay with order count, late orders and late rate at two levels: 27 customer states and 412 seller-to-customer state pairs.
+
+4. Note regions with too few orders to trust
+Regions with fewer than 30 orders are flagged low_sample (set by the min_region_orders variable). No customer state is flagged, but 287 of 412 state pairs (70%) are, leaving 125 usable pairs.
+
+### Conclusion from Region Delay Findings.
+
+- Late deliveries are worst in the Northeast, and the best-performing states are in the South and Southeast.
+- Worst states by late rate: AL (21.3%), MA (17.3%), SE (15.1%), PI (13.8%), CE (13.6%), then BA and RJ (12.0% each). All of these except RJ are in the Northeast.
+- Best states: PR (4.0%), SP (4.4%) and MG (4.5%), the three largest sellers' home region.
+- Biggest volume of late orders: SP (1,823), RJ (1,500) and MG (521). RJ is the one to watch. At 12.0% on 12,515 orders it has a high rate and a high volume, and the SP to RJ route alone accounts for 1,157 of its 1,500 late orders (14.0% of 8,274).
+- Worst routes: SP to AL (23.7% on 257 orders), SP to MA (18.9% on 497) and SP to PI (16.3% on 331). Most of the worst pairs ship from SP to a Northeast state, so the problem looks like long-distance delivery from São Paulo more than any one state.
+- Caution on small samples: PR to AL has the highest rate (30.6%), but only 36 orders and 11 late. RR (12.2%, 5 late of 41 orders), AC (80 orders), AP (67) and AM (145) pass the 30-order minimum but are still thin, so treat their rates as indicative.
