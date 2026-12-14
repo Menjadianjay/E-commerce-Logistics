@@ -117,3 +117,13 @@ models:
           - dbt_utils.expression_is_true:
               arguments:
                 expression: ">= 0"
+
+  - name: seller_scorecard
+    columns:
+      - name: seller_id
+        tests: [unique, not_null]
+      - name: late_rate
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 1
