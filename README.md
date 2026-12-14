@@ -82,7 +82,7 @@ docs/           Project documentation
 
 2. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place the CSV files in `data/raw/`.
 
-3. Copy `.env.example` to `.env` and fill in your values.
+3. Build your `.env` and fill in your values.
 
    ```
    DB_HOST=localhost
