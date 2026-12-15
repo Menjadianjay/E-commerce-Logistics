@@ -13,3 +13,4 @@ logs/
 .user.yml
 profiles.yml
 *.pyc
+airflow_home/*
