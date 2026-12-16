@@ -153,3 +153,8 @@ models:
     columns:
       - name: segment
         tests: [not_null]
+  - name: dash_orders
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_id, seller_id]
