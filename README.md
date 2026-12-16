@@ -121,4 +121,4 @@ Do not commit `.env`, `profiles.yml`, or any credentials.
 
 ## Status
 
-In development.
+In documenting project state.
