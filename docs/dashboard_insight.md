@@ -44,3 +44,16 @@ Overview and state-filtered screenshots are saved in docs/images and added to th
 - The map shows the Northeast with the highest late rates, up to about 21%, and the South and Southeast the lowest, about 4%.
 - Counts are by order and seller, so an order with several sellers counts once for each, the same as in seller_scorecard.
 - The table has no 30-order minimum, so small sellers can appear when filters narrow the data. The all-time seller_scorecard keeps the minimum.
+
+
+### Headline number validation
+
+Recalculated from the raw tables in BigQuery, not from the dbt models.
+
+| Check | Raw tables | Dashboard | Match |
+|---|---|---|---|
+| Overall late rate | 6.69% (6,547 / 97,811) | 6.69% | yes |
+| State AL late rate | 21.3% (85 / 399) | 21.3% | yes |
+| Seller 4a3ca931 late rate | 9.7% (172 / 1,772) | 9.7% | yes |
+
+All data has been manually checked and verified and can be seen on [Report Dashboard Home](https://datastudio.google.com/reporting/4143b3f7-3601-463b-a22c-dc2fd8b1b891)
