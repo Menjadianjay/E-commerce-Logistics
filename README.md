@@ -75,12 +75,12 @@ docs/           Project documentation
 
 1. Clone the repo and create a virtualenv:
    ```
-   git clone <repo-url> && cd E-commerce-Logistics
-   python -m venv ecommerce && source ecommerce/bin/activate
-   pip install -r requirements.txt
+
+2. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place the CSV files in `data/raw/`.
+
+3. Build your `.env` and fill in your values.
+
    ```
-2. Put the nine CSV files in `data/raw/`.
-3. Save the service account key as `key.json` in the repo root. It is git-ignored, never commit it.
 4. Create the BigQuery dataset in the console, or with `bq mk --location=US ecommmerce_dataset`.
 5. Create a file named `.env` in the repo root with these variables (replace the project id):
    ```
