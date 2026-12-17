@@ -71,13 +71,9 @@ dashboards/     Power BI files and exports
 docs/           Project documentation
 ```
 
-## Getting Started
+## Setup
 
-1. Clone the repository.
-
-   ```bash
-   git clone https://github.com/Menjadianjay/E-commerce-Logistics.git
-   cd E-commerce-Logistics
+1. Clone the repo and create a virtualenv:
    ```
 
 2. Download the [Olist dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and place the CSV files in `data/raw/`.
@@ -85,40 +81,43 @@ docs/           Project documentation
 3. Build your `.env` and fill in your values.
 
    ```
-   DB_HOST=localhost
-   DB_PORT=404
-   DB_NAME=db_ecommerce
-   DB_USER=menjadianjay
-   DB_PW=pass
-   GOOGLE_CLOUD_PROJECT=project
-   BIGQUERY_DATASET=olist_dataset
-   GOOGLE_APPLICATION_CREDENTIALS=credentials
-   AIRFLOW_UID=123
+4. Create the BigQuery dataset in the console, or with `bq mk --location=US ecommmerce_dataset`.
+5. Create a file named `.env` in the repo root with these variables (replace the project id):
    ```
-
-4. Start the local services.
-
-   ```bash
-   docker compose -f infra/docker-compose.yml up -d
+   GCP_PROJECT=your-gcp-project-id
+   BQ_RAW_DATASET=ecommmerce_dataset
+   DATA_DIR=./data
+   LOAD_FILES=olist_dataset.csvs
+   GOOGLE_APPLICATION_CREDENTIALS=/key
+   DBT_DIR=./dbt
+   LOAD_SCRIPT=./load.py
    ```
-
-5. Run the dbt models.
-
-   ```bash
-   cd dbt/ecommerce_logistics
-   dbt build
+6. Create `~/.dbt/profiles.yml` for dbt (replace the project id):
+   ```yaml
+   ecommerce:
+     target: dev
+     outputs:
+       dev:
+         type: bigquery
+         method: oauth
+         project: your-gcp-project-id
+         dataset: ecommmerce_dataset
+         location: US
+         threads: 4
    ```
-
-Do not commit `.env`, `profiles.yml`, or any credentials.
+7. Install the dbt packages:
+   ```
+   cd dbt/ecommerce-olist && dbt deps && cd ../..
+   ```
 
 ## Documentation
 
-- [Architecture](docs/architecture.md)
+- [Delay Metrics](docs/delay_metrics.md)
 - [Data Profile](docs/data-profile.md)
-- [Data Dictionary](docs/data-dictionary.md)
 - [Metrics](docs/metrics.md)
 - [Dashboard](docs/dashboard.md)
+- [Dashboard Insight](docs/dashboard_insight.md)
 
 ## Status
 
-In documenting project state.
+In Documentation.
