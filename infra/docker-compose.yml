@@ -76,5 +76,28 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  dbt-docs:
+    image: python:3.12-slim
+    user: "1000:1000"
+    working_dir: /usr/app/dbt
+    environment:
+      HOME: /tmp
+      PYTHONUSERBASE: /tmp/.local
+      PATH: /tmp/.local/bin:/usr/local/bin:/usr/bin:/bin
+      DBT_PROFILES_DIR: /profiles
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      GOOGLE_APPLICATION_CREDENTIALS: /secrets/key.json
+    volumes:
+      - ../dbt/ecommerce-olist:/usr/app/dbt
+      - ~/.dbt:/profiles:ro
+      - ../key.json:/secrets/key.json:ro
+    ports:
+      - "8081:8081"
+    command: >
+      sh -c "pip install -q --user dbt-bigquery
+      && dbt deps
+      && dbt docs generate
+      && dbt docs serve --host 0.0.0.0 --port 8081"
+      
 volumes:
   ecommerce:
