@@ -117,7 +117,3 @@ docs/           Project documentation
 - [Metrics](docs/metrics.md)
 - [Dashboard](docs/dashboard.md)
 - [Dashboard Insight](docs/dashboard_insight.md)
-
-## Status
-
-In Documentation.
